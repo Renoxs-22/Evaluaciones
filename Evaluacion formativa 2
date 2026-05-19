@@ -1,0 +1,84 @@
+pikaRoll = 4500
+otaRoll = 5000
+pulpoRoll = 5200
+anguilaRoll = 4800
+
+pikachuCant = 0
+otakuCant = 0
+pulpoCant = 0
+anguilaCant = 0
+
+subTotal = 0
+dcto = 0
+total = 0
+totalProd = 0
+op1 = 0
+
+print("\n***Bienvenido a Sushi Delivery Otaku***\n")
+while op1 != 5:
+    try:
+        op1 = int(input("""\nIngrese que Roll desea comprar:
+1. Pikachu Roll $4500
+2. Otaku Roll $5000
+3. Pulpo Venenoso Roll $5200
+4. Anguila Electrica Roll $4800
+5. Terminar pedido
+
+Opción: """))
+
+        match op1:
+
+            case 1:
+                pikachuCant += 1
+            case 2:
+                otakuCant += 1
+            case 3:
+                pulpoCant += 1
+            case 4:
+                anguilaCant += 1
+            case 5:
+                print("Pedido finalizado.\n")
+            case _:
+                print("Opcion invalida.\n")
+
+    except ValueError:
+        print("Debe ingresar un numero.\n")
+
+
+totalProd = pikachuCant + otakuCant + pulpoCant + anguilaCant
+
+subTotal = (pikachuCant * pikaRoll) + (otakuCant * otaRoll) + (pulpoCant * pulpoRoll) + (anguilaCant * anguilaRoll)
+
+op2 = input("Tiene codigo de Descuento? (S/N): ").upper()
+
+if op2 == "S":
+    codigo = input("Ingrese codigo: ")
+
+    while codigo != "soyotaku":
+        print("Codigo invalido.")
+        codigo = input("Ingrese codigo nuevamente o escriba X para salir: ").upper()
+
+        if codigo == "X":
+            break
+
+    if codigo == "soyotaku":
+        dcto = subTotal * 0.10
+
+total = subTotal - dcto
+
+print(f"""
+******************************
+TOTAL PRODUCTOS: {totalProd}
+******************************
+
+Pikachu Roll: {pikachuCant}
+Otaku Roll: {otakuCant}
+Pulpo Venenoso Roll: {pulpoCant}
+Anguila Electrica Roll: {anguilaCant}
+
+******************************
+
+Subtotal por pagar: ${subTotal}
+Descuento por codigo: ${int(dcto)}
+TOTAL: ${int(total)}
+""")
